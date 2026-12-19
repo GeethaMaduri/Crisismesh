@@ -1,0 +1,35 @@
+Metadata-Version: 2.4
+Name: crisismesh
+Version: 0.1.0
+Summary: Confidence-aware multi-agent flood response coordination (research prototype)
+Requires-Python: >=3.11
+Requires-Dist: pydantic>=2.5
+Requires-Dist: networkx>=3.2
+Requires-Dist: ortools>=9.8
+Provides-Extra: agents
+Requires-Dist: langgraph; extra == "agents"
+Requires-Dist: langchain-core; extra == "agents"
+Provides-Extra: api
+Requires-Dist: fastapi; extra == "api"
+Requires-Dist: uvicorn[standard]; extra == "api"
+Requires-Dist: websockets; extra == "api"
+Provides-Extra: geo
+Requires-Dist: osmnx; extra == "geo"
+Requires-Dist: geopandas; extra == "geo"
+Requires-Dist: shapely; extra == "geo"
+Requires-Dist: pyproj; extra == "geo"
+Provides-Extra: db
+Requires-Dist: sqlalchemy; extra == "db"
+Requires-Dist: geoalchemy2; extra == "db"
+Requires-Dist: psycopg[binary]; extra == "db"
+Requires-Dist: redis; extra == "db"
+Provides-Extra: analysis
+Requires-Dist: pandas; extra == "analysis"
+Requires-Dist: numpy; extra == "analysis"
+Requires-Dist: scipy; extra == "analysis"
+Requires-Dist: matplotlib; extra == "analysis"
+Requires-Dist: jupyterlab; extra == "analysis"
+Provides-Extra: dev
+Requires-Dist: pytest; extra == "dev"
+Requires-Dist: pytest-cov; extra == "dev"
+Requires-Dist: hypothesis; extra == "dev"

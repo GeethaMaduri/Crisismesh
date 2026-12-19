@@ -1,0 +1,21 @@
+{
+  "_note": "ALL coordinates are approximate and ALL evacuee counts and capacities are assumptions. Check each point on a map, move it if needed, and replace shelter and depot points with real places (use scripts/list_candidates.py). Document every assumption in the paper.",
+  "center": [12.95, 80.17],
+  "dist_m": 15000,
+  "zones": [
+    {"id": "velachery",    "name": "Velachery",    "lat": 12.9815, "lon": 80.2180, "evacuees": 350},
+    {"id": "pallikaranai", "name": "Pallikaranai", "lat": 12.9380, "lon": 80.2130, "evacuees": 300},
+    {"id": "adyar",        "name": "Adyar",        "lat": 13.0067, "lon": 80.2570, "evacuees": 150},
+    {"id": "tambaram",     "name": "Tambaram",     "lat": 12.9249, "lon": 80.1000, "evacuees": 200},
+    {"id": "mudichur",     "name": "Mudichur",     "lat": 12.9000, "lon": 80.0700, "evacuees": 250}
+  ],
+  "shelters": [
+    {"id": "S1", "name": "Shelter 1 (placeholder near Guindy)",     "lat": 13.0067, "lon": 80.2206, "capacity": 450},
+    {"id": "S2", "name": "Shelter 2 (placeholder near Saidapet)",   "lat": 13.0213, "lon": 80.2231, "capacity": 350},
+    {"id": "S3", "name": "Shelter 3 (placeholder near Perungudi)",  "lat": 12.9654, "lon": 80.2461, "capacity": 500}
+  ],
+  "depots": [
+    {"id": "D1", "lat": 13.0418, "lon": 80.2341, "ambulances": 4},
+    {"id": "D2", "lat": 12.9010, "lon": 80.2279, "ambulances": 4}
+  ]
+}

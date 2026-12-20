@@ -1,0 +1,12 @@
+.env
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+*.egg-info/
+node_modules/
+.ipynb_checkpoints/
+cache/
+poetry.lock
+data/raw/*
+data/processed/*

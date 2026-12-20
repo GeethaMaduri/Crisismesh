@@ -15,5 +15,7 @@ src/crisismesh/optimisation/allocation.py
 src/crisismesh/optimisation/constraints.py
 src/crisismesh/optimisation/routing.py
 src/crisismesh/simulation/__init__.py
+src/crisismesh/simulation/network.py
 src/crisismesh/simulation/scenarios.py
+tests/test_network.py
 tests/test_scenario_a.py

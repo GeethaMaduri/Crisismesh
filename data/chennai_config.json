@@ -1,5 +1,5 @@
 {
-  "_note": "ALL coordinates are approximate and ALL evacuee counts and capacities are assumptions. Check each point on a map, move it if needed, and replace shelter and depot points with real places (use scripts/list_candidates.py). Document every assumption in the paper.",
+  "_note": "Shelter and depot locations are real places from OpenStreetMap (see data/candidates.txt). Zone points, evacuee counts and shelter capacities are ASSUMPTIONS. Check flood exposure of every shelter against flood maps before using it in the paper, and document each assumption.",
   "center": [12.95, 80.17],
   "dist_m": 15000,
   "zones": [
@@ -10,12 +10,12 @@
     {"id": "mudichur",     "name": "Mudichur",     "lat": 12.9000, "lon": 80.0700, "evacuees": 250}
   ],
   "shelters": [
-    {"id": "S1", "name": "Shelter 1 (placeholder near Guindy)",     "lat": 13.0067, "lon": 80.2206, "capacity": 450},
-    {"id": "S2", "name": "Shelter 2 (placeholder near Saidapet)",   "lat": 13.0213, "lon": 80.2231, "capacity": 350},
-    {"id": "S3", "name": "Shelter 3 (placeholder near Perungudi)",  "lat": 12.9654, "lon": 80.2461, "capacity": 500}
+    {"id": "S1", "name": "Indian Institute of Technology Madras",  "lat": 12.99248, "lon": 80.23582, "capacity": 500},
+    {"id": "S2", "name": "Madras Christian College, Tambaram",     "lat": 12.91837, "lon": 80.12191, "capacity": 450},
+    {"id": "S3", "name": "BS Abdur Rahman University, Vandalur",   "lat": 12.87562, "lon": 80.08395, "capacity": 350}
   ],
   "depots": [
-    {"id": "D1", "lat": 13.0418, "lon": 80.2341, "ambulances": 4},
-    {"id": "D2", "lat": 12.9010, "lon": 80.2279, "ambulances": 4}
+    {"id": "D1", "name": "Fortis Malar Hospital, Adyar",  "lat": 13.01016, "lon": 80.25860, "ambulances": 4},
+    {"id": "D2", "name": "Hindu Mission Hospital, Tambaram", "lat": 12.92385, "lon": 80.11380, "ambulances": 4}
   ]
 }

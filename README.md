@@ -11,6 +11,9 @@ Research prototype and decision-support tool. It is not an autonomous system for
 - Safe routing with Dijkstra and A* that skips blocked roads.
 - OR-Tools evacuee allocation and a greedy ambulance placeholder.
 - A deterministic verifier that catches blocked or broken routes, shelter and zone over-allocation, and double-assigned ambulances.
+- Noisy report generator and Scenarios A to E (`simulation/reports.py`), a rule-based report parser, naive vs confidence-weighted belief building, and plan scoring against ground truth (`evaluation.py`).
+
+Try the noise demo: `python -m crisismesh.demo_noise --state data/processed/chennai_scenario_a.json`
 
 ## Run it
 
@@ -46,8 +49,8 @@ Every coordinate, evacuee count and capacity in `data/chennai_config.json` is an
 ## Next steps
 
 1. Check whether a Copernicus flood product exists for Chennai; otherwise build a synthetic flood layer and document it.
-2. Add `simulation/reports.py` to generate seeded, noisy reports (delayed, conflicting) for Scenarios B to E.
-3. Build the Incident Understanding Agent with a local Ollama model and Pydantic structured output.
+2. Build the Incident Understanding Agent with a local Ollama model and Pydantic structured output.
+3. Add the LangGraph workflow, the three compared systems, and the experiment runner.
 4. Write the related-work table in `paper/`.
 
 ## Layout
@@ -55,8 +58,9 @@ Every coordinate, evacuee count and capacity in `data/chennai_config.json` is an
 ```text
 src/crisismesh/
   state.py          shared state, plan and verification schema
-  simulation/       scenarios.py (offline demo), network.py (OSM converter)
+  simulation/       scenarios.py (offline demo), network.py (OSM converter), reports.py (noisy reports, scenarios A-E)
   optimisation/     routing.py, allocation.py, constraints.py
+  evaluation.py     score plans against ground truth
   agents/           (Phase 2) incident, infrastructure, resource, ...
   api/              (Phase 5) FastAPI
 tests/              pytest suite

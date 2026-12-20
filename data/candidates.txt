@@ -1,0 +1,65 @@
+
+=== Velachery (within 3000 m of 12.9815, 80.218) ===
+  Shelter candidates (largest first)
+    university       Indian Institute of Technology - Madras    12.99248, 80.23582  ~2,463,218 m2
+    college          College of Engineering, Guindy             13.01242, 80.23609  ~688,015 m2
+    college          Central Leather Research Institute         13.00880, 80.24381  ~320,869 m2
+    college          Council of Scientific and Industrial Resea 12.98814, 80.24502  ~239,471 m2
+    university       University Of Madras - Taramani Campus     12.97945, 80.24627  ~181,651 m2
+    college          Guru Nanak College                         12.99194, 80.22189  ~79,768 m2
+    college          Central Polytechnic College                13.00001, 80.24684  ~63,431 m2
+    university       Dr. Ambedkar Tamilnadu Law University      12.97725, 80.24108  ~55,617 m2
+  Hospitals (depot candidates)
+    hospital         Apollo Hospital                            12.96307, 80.24571  ~7,421 m2
+    hospital         Balaji Hospital (P) Ltd                    13.00740, 80.20609  ~501 m2
+
+=== Pallikaranai (within 3000 m of 12.938, 80.213) ===
+  Shelter candidates (largest first)
+    college          MNM Jain Engineering College               12.94515, 80.24453  ~153,783 m2
+    college          National Institute of Ocean Technology     12.94640, 80.21110  ~107,920 m2
+    university       Jerusalem College of Engineering           12.94558, 80.20786  ~31,452 m2
+    college          Jerusalem College of Engineering           12.94559, 80.20783  ~31,290 m2
+    school           Government High School Grounds             12.92621, 80.19869  ~17,643 m2
+    school           Goverment School                           12.94292, 80.19141  ~12,184 m2
+    school           Montfort Matriculation School              12.96320, 80.23501  ~10,559 m2
+    college          Balaji Dental college                      12.94405, 80.20772  ~8,738 m2
+  Hospitals (depot candidates)
+    hospital         Dr.Kamakshi Memorial Hospital              12.94921, 80.20912  ~12,632 m2
+    hospital         Kauvery Hospitals                          12.94811, 80.18960  ~5,172 m2
+
+=== Adyar (within 3000 m of 13.0067, 80.257) ===
+  Shelter candidates (largest first)
+    university       Indian Institute of Technology - Madras    12.99248, 80.23582  ~2,463,218 m2
+    college          College of Engineering, Guindy             13.01242, 80.23609  ~688,015 m2
+    college          Central Leather Research Institute         13.00880, 80.24381  ~320,869 m2
+    college          Kalakshetra School of Fine Arts            12.98753, 80.26559  ~282,296 m2
+    college          Council of Scientific and Industrial Resea 12.98814, 80.24502  ~239,471 m2
+    university       University Of Madras - Taramani Campus     12.97945, 80.24627  ~181,651 m2
+    college          National Institute of Technical Teachers'  12.98761, 80.24949  ~100,694 m2
+    school           Besant Theosophical High School            12.99151, 80.26436  ~78,431 m2
+  Hospitals (depot candidates)
+    hospital         IMPCOPS Traditional Hospital               12.99314, 80.25723  ~47,661 m2
+    hospital         ஆந்திர மாநில சபா                           13.01781, 80.25971  ~35,233 m2
+    hospital         Cancer Hospital                            13.00936, 80.24845  ~22,484 m2
+    hospital         Fortis Malar Hospital                      13.01016, 80.25860  ~2,903 m2
+    hospital         Apollo Speciality Hospital - Block A       13.03363, 80.24517  ~2,505 m2
+
+=== Tambaram (within 3000 m of 12.9249, 80.1) ===
+  Shelter candidates (largest first)
+    college          Madras Christian College                   12.91837, 80.12191  ~1,013,958 m2
+    college          National Institute for Siddha              12.93902, 80.12828  ~57,986 m2
+    school           MCC Campus School                          12.92214, 80.12664  ~22,679 m2
+    school           Corley Higher Secondary School Ground      12.91698, 80.11635  ~14,230 m2
+    school           Loyola Academy Matriculation School        12.94205, 80.07659  ~6,277 m2
+    college          Quadrangle                                 12.92169, 80.12212  ~3,499 m2
+  Hospitals (depot candidates)
+    hospital         Government Hospital of Thoracic Medicine   12.94208, 80.12896  ~341,190 m2
+    hospital         Hindu Mission Hospital                     12.92385, 80.11380  ~2,741 m2
+    hospital         Annai Arul Hospital                        12.92070, 80.08809  ~1,057 m2
+
+=== Mudichur (within 3000 m of 12.9, 80.07) ===
+  Shelter candidates (largest first)
+    university       BS Abdur Rahman University                 12.87562, 80.08395  ~246,220 m2
+    school           Government Higher Secondary School, Otteri 12.88082, 80.07812  ~21,118 m2
+  Hospitals (depot candidates)
+    hospital         Annai Arul Hospital                        12.92070, 80.08809  ~1,057 m2

@@ -8,11 +8,21 @@ from crisismesh.simulation.reports import NoisyScenario
 from crisismesh.state import DisasterState, Plan
 
 
+def mean_minutes(plan: Plan) -> float:
+    """Evacuee-weighted mean planned travel time to shelter, in minutes."""
+    times = {(r.zone_id, r.shelter_id): r.travel_time for r in plan.routes}
+    total = sum(a.evacuees for a in plan.allocations if (a.zone_id, a.shelter_id) in times)
+    if total == 0:
+        return 0.0
+    return sum(a.evacuees * times[(a.zone_id, a.shelter_id)] for a in plan.allocations if (a.zone_id, a.shelter_id) in times) / total / 60.0
+
+
 def score_plan(truth: DisasterState, plan: Plan) -> dict:
     errors = verify_plan(truth, plan).errors
     return {
         "invalid": len(errors),
         "codes": sorted({e.code for e in errors}),
+        "minutes": mean_minutes(plan),
         "unmet": unserved_demand(truth, plan),  # people not really sheltered, scored on the truth
     }
 

@@ -10,7 +10,7 @@ from __future__ import annotations
 import json
 import math
 import random
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 from typing import Any
 
@@ -119,24 +119,57 @@ def _every_zone_reaches_a_shelter(state: DisasterState, blocked: set[frozenset])
 
 
 def pick_blocked_roads(
-    state: DisasterState, n: int = 2, seed: int = 0, top_k: int = 30
+    state: DisasterState, n: int = 2, seed: int = 0, top_k: int = 400, spread: bool = True
 ) -> list[frozenset]:
-    """Choose n roads to block that matter (they sit on many zone-to-shelter
-    best routes) while leaving every zone able to reach some shelter.
-    Deterministic for a given seed. Call this on a state with nothing blocked."""
-    usage: Counter[frozenset] = Counter()
-    for route in route_matrix(state).values():
-        for a, b in zip(route.path, route.path[1:]):
-            usage[frozenset((a, b))] += 1
-    candidates = [k for k, _ in usage.most_common(top_k)]
-    random.Random(seed).shuffle(candidates)
+    """Choose n roads to block that matter (they sit on zone-to-shelter best
+    routes) while leaving every zone able to reach some shelter.
 
+    With spread=True (default) each blocked road is chosen by first picking a
+    zone (zones take turns in a seed-dependent order), then a road on that
+    zone's best routes. Zones with long routes therefore do not dominate the
+    choice. With spread=False the old behaviour is kept: random among the
+    top_k roads used by the most routes.
+    Deterministic for a given seed. Call this on a state with nothing blocked."""
+    rng = random.Random(seed)
+    routes = route_matrix(state)
     chosen: list[frozenset] = []
-    for key in candidates:
-        if len(chosen) == n:
+
+    if not spread:
+        usage: Counter[frozenset] = Counter()
+        for route in routes.values():
+            for a, b in zip(route.path, route.path[1:]):
+                usage[frozenset((a, b))] += 1
+        candidates = [k for k, _ in usage.most_common(top_k)]
+        rng.shuffle(candidates)
+        for key in candidates:
+            if len(chosen) == n:
+                break
+            if _every_zone_reaches_a_shelter(state, set(chosen) | {key}):
+                chosen.append(key)
+        return chosen
+
+    zone_edges: dict[str, list[frozenset]] = defaultdict(list)
+    for (zone_id, _), route in sorted(routes.items()):
+        for a, b in zip(route.path, route.path[1:]):
+            key = frozenset((a, b))
+            if key not in zone_edges[zone_id]:
+                zone_edges[zone_id].append(key)
+    zone_order = sorted(zone_edges)
+    rng.shuffle(zone_order)
+    for edges in zone_edges.values():
+        edges.sort(key=lambda k: sorted(k))  # stable base order, then seeded shuffle
+        rng.shuffle(edges)
+
+    turn = 0
+    while len(chosen) < n and turn < n + len(zone_order):
+        zone_id = zone_order[turn % len(zone_order)] if zone_order else None
+        turn += 1
+        if zone_id is None:
             break
-        if _every_zone_reaches_a_shelter(state, set(chosen) | {key}):
-            chosen.append(key)
+        for key in zone_edges[zone_id]:
+            if key not in chosen and _every_zone_reaches_a_shelter(state, set(chosen) | {key}):
+                chosen.append(key)
+                break
     return chosen
 
 

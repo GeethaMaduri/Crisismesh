@@ -23,7 +23,7 @@ from crisismesh.systems import RUNNERS, SYSTEMS
 
 ProposerFactory = Callable[[int, str, str], Proposer]  # (seed, kind, system) -> proposer
 
-METRICS = ("invalid_dec", "invalid_fin", "unmet_fin", "rejected", "fallbacks", "calls")
+METRICS = ("invalid_dec", "invalid_fin", "unmet_fin", "minutes_fin", "rejected", "fallbacks", "calls")
 
 
 def reblock(base: DisasterState, seed: int, n_blocked: int) -> DisasterState:
@@ -38,7 +38,7 @@ def run_experiment(
     base: DisasterState,
     seeds: Iterable[int],
     proposer_factory: ProposerFactory,
-    kinds: str = "ABCDE",
+    kinds: str = "ABCDEF",
     n_blocked: int = 2,
     systems: Iterable[str] = SYSTEMS,
     progress: Callable[[str], None] | None = None,
@@ -64,6 +64,7 @@ def run_experiment(
                         "invalid_dec": dec["invalid"],
                         "invalid_fin": fin["invalid"],
                         "unmet_fin": fin["unmet"],
+                        "minutes_fin": fin["minutes"],
                         "rejected": run.rejected,
                         "fallbacks": run.fallbacks,
                         "calls": run.calls,

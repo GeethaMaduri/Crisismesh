@@ -31,7 +31,7 @@ def main() -> None:
     print(f"Base: {base.name}\n")
     header = f"{'':4s}{'latest@decision':>17s}{'confidence@decision':>21s}{'after all reports':>19s}{'stale plan':>12s}"
     print(header)
-    for kind in "ABCDE":
+    for kind in "ABCDEF":
         scn = make_noisy_scenario(kind, base, seed=args.seed)
         a = score_plan(scn.truth, plan_from_belief(scn, scn.t_decision, "latest"))
         b = score_plan(scn.truth, plan_from_belief(scn, scn.t_decision, "confidence"))

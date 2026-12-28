@@ -33,7 +33,7 @@ def main() -> None:
     p.add_argument("--state", default=None, help="saved DisasterState JSON (default: offline demo network)")
     p.add_argument("--seeds", type=int, default=10)
     p.add_argument("--first-seed", type=int, default=0)
-    p.add_argument("--kinds", default="ABCDE")
+    p.add_argument("--kinds", default="ABCDEF")
     p.add_argument("--n-blocked", type=int, default=2)
     p.add_argument("--proposer", choices=["faulty", "deterministic", "llm"], default="faulty")
     p.add_argument("--fault-rate", type=float, default=0.3)
@@ -85,6 +85,7 @@ def main() -> None:
         "invalid_dec": "Invalid recommendations in force at decision time (lower is better)",
         "invalid_fin": "Invalid recommendations after all reports have arrived",
         "unmet_fin": "Unmet evacuees after all reports have arrived",
+        "minutes_fin": "Mean planned travel time to shelter in minutes after all reports (lower is better)",
         "rejected": "Proposals rejected by the verifier (CrisisMesh only)",
         "fallbacks": "Times the verifier fell back to the OR-Tools planner",
         "calls": "Proposer calls (cost)",

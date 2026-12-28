@@ -34,7 +34,7 @@ def test_impassable_is_not_read_as_passable():
 
 
 def test_generated_reports_are_all_parseable():
-    for kind in "ABCDE":
+    for kind in "ABCDEF":
         for r in scn(kind).reports:
             assert parse_report(r) is not None, r.text
 
@@ -107,3 +107,11 @@ def test_reports_after_decision_time_are_ignored():
     for r in late:
         from crisismesh.simulation.reports import parse_report as p
         assert p(r).key not in blocked_keys
+
+
+def test_scenario_f_road_really_reopens():
+    s = scn("F")
+    blocked_truth = {r.key for r in s.truth.roads if r.status.value == "blocked"}
+    blocked_base = {r.key for r in make_scenario_a().roads if r.status.value == "blocked"}
+    assert len(blocked_truth) == len(blocked_base) - 1
+    assert any(r.source == "field_team" and parse_report(r).value is False for r in s.reports)

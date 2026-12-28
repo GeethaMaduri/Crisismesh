@@ -48,7 +48,7 @@ Every coordinate, evacuee count and capacity in `data/chennai_config.json` is an
 
 ## Systems and experiments
 
-Three systems are compared on scenarios A to E (see `src/crisismesh/systems.py`):
+Three systems are compared on scenarios A to F (see `src/crisismesh/systems.py`):
 
 | System | Belief | Replans on later reports | Verifier |
 | --- | --- | --- | --- |
@@ -88,7 +88,7 @@ Model replies are cached in `data/llm_cache/`, so reruns are free and identical.
 ```text
 src/crisismesh/
   state.py          shared state, plan and verification schema
-  simulation/       scenarios.py (offline demo), network.py (OSM converter), reports.py (noisy reports, scenarios A-E)
+  simulation/       scenarios.py (offline demo), network.py (OSM converter), reports.py (noisy reports, scenarios A-F)
   optimisation/     routing.py, allocation.py, constraints.py
   evaluation.py     score plans against ground truth
   llm.py, systems.py, experiment.py   LLM client, the three systems, experiment runner

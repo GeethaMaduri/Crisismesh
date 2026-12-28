@@ -29,7 +29,7 @@ def test_run_experiment_shapes_and_determinism():
     b = run_experiment(base, range(3), det)
     assert a == b
     assert {r["system"] for r in a} == {"single", "multi", "crisismesh"}
-    assert {r["kind"] for r in a} <= set("ABCDE")
+    assert {r["kind"] for r in a} <= set("ABCDEF")
     assert len(a) >= 3 * 3 * 4  # 3 seeds x 3 systems x at least 4 scenarios
 
 

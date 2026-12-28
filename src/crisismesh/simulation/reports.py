@@ -159,11 +159,11 @@ def make_noisy_scenario(
     t_initial: int = 20,
     p_delay: float = 0.5,
 ) -> NoisyScenario:
-    """Build scenario A, B, C, D or E from a base state that already has
+    """Build scenario A to F from a base state that already has
     blocked roads (for example Chennai Scenario A)."""
     kind = kind.upper()
-    if kind not in "ABCDE" or len(kind) != 1:
-        raise ValueError("kind must be one of A, B, C, D, E")
+    if kind not in "ABCDEF" or len(kind) != 1:
+        raise ValueError("kind must be one of A, B, C, D, E, F")
     rng = random.Random(f"{kind}-{seed}")
     truth = base.model_copy(deep=True)
     reports: list[Report] = []
@@ -219,6 +219,16 @@ def make_noisy_scenario(
         new_cap = int(truth.shelter(target).capacity * 0.3)
         truth.shelter(target).capacity = new_cap
         add(f"Shelter {target}: capacity now {new_cap}.", "official", rng.randint(25, 40))
+
+    elif kind == "F":
+        description = "A blocked road really reopens; a later, less reliable report is right and the official one is stale."
+        reopened = blocked[rng.randrange(len(blocked))]
+        for road in truth.roads:
+            if road.key == reopened.key:
+                road.status = RoadStatus.OPEN
+        for road in blocked:
+            road_report(road, True, "official", rng.randint(5, 15))
+        road_report(reopened, False, "field_team", rng.randint(30, 50))
 
     else:  # E
         description = "A road used by the first plan becomes impassable afterwards."

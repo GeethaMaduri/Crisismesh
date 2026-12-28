@@ -9,12 +9,12 @@ from crisismesh.state import DisasterState, Plan
 
 
 def mean_minutes(plan: Plan) -> float:
-    """Evacuee-weighted mean planned travel time to shelter, in minutes."""
+    """Evacuee-weighted mean planned travel time to shelter, in minutes (route travel_time is already in minutes)."""
     times = {(r.zone_id, r.shelter_id): r.travel_time for r in plan.routes}
     total = sum(a.evacuees for a in plan.allocations if (a.zone_id, a.shelter_id) in times)
     if total == 0:
         return 0.0
-    return sum(a.evacuees * times[(a.zone_id, a.shelter_id)] for a in plan.allocations if (a.zone_id, a.shelter_id) in times) / total / 60.0
+    return sum(a.evacuees * times[(a.zone_id, a.shelter_id)] for a in plan.allocations if (a.zone_id, a.shelter_id) in times) / total
 
 
 def score_plan(truth: DisasterState, plan: Plan) -> dict:

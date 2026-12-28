@@ -120,3 +120,21 @@ def test_capacity_drop_makes_old_plan_invalid():
     # Replanning on the new state restores feasibility (with some unmet demand).
     replanned = make_plan(s)
     assert verify_plan(s, replanned).passed
+
+
+def test_unserved_demand_counts_only_really_sheltered_people():
+    from crisismesh.optimisation.constraints import unserved_demand
+
+    s = make_scenario_a()
+    plan = make_plan(s)
+    assert unserved_demand(s, plan) == 0
+    # A plan that looks complete but routes through a blocked road serves nobody there.
+    bad = Plan(
+        routes=[Route(zone_id="velachery", shelter_id="S1", path=["Z_velachery", "J_guindy", "S1"], travel_time=15)],
+        allocations=[Allocation(zone_id="velachery", shelter_id="S1", evacuees=350)],
+    )
+    assert unmet_demand(s, bad) == 1250 - 350  # on paper
+    assert unserved_demand(s, bad) == 1250  # in reality
+    # Over-allocation beyond real capacity is not counted as served either.
+    s.shelter("S3").capacity = 10
+    assert unserved_demand(s, plan) > 0

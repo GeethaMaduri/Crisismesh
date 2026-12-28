@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from crisismesh.optimisation.allocation import make_plan
-from crisismesh.optimisation.constraints import unmet_demand, verify_plan
+from crisismesh.optimisation.constraints import unserved_demand, verify_plan
 from crisismesh.simulation.reports import NoisyScenario
 from crisismesh.state import DisasterState, Plan
 
@@ -13,7 +13,7 @@ def score_plan(truth: DisasterState, plan: Plan) -> dict:
     return {
         "invalid": len(errors),
         "codes": sorted({e.code for e in errors}),
-        "unmet": unmet_demand(truth, plan),
+        "unmet": unserved_demand(truth, plan),  # people not really sheltered, scored on the truth
     }
 
 

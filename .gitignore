@@ -10,3 +10,4 @@ cache/
 poetry.lock
 data/raw/*
 data/processed/*
+data/llm_cache/

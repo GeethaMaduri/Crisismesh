@@ -98,6 +98,33 @@ def verify_plan(
     return VerificationResult(violations=out)
 
 
+def unserved_demand(state: DisasterState, plan: Plan) -> int:
+    """Evacuees the plan does NOT really shelter when scored against `state`.
+
+    An allocation only counts if its zone->shelter route exists and uses no
+    blocked road, and only up to the zone's people and the shelter's free
+    places. A plan that looks complete on paper but sends people down flooded
+    roads therefore leaves them unserved. Use this against the ground truth."""
+    roads = {r.key: r.status for r in state.roads}
+    routes = {(r.zone_id, r.shelter_id): r for r in plan.routes}
+    zone_left = {z.id: z.evacuees for z in state.zones}
+    shelter_left = {s.id: s.free for s in state.shelters}
+    served = 0
+    for a in plan.allocations:
+        route = routes.get((a.zone_id, a.shelter_id))
+        if route is None or a.zone_id not in zone_left or a.shelter_id not in shelter_left:
+            continue
+        if any(
+            roads.get(frozenset((u, v))) != RoadStatus.OPEN for u, v in zip(route.path, route.path[1:])
+        ):
+            continue
+        n = min(a.evacuees, zone_left[a.zone_id], shelter_left[a.shelter_id])
+        zone_left[a.zone_id] -= n
+        shelter_left[a.shelter_id] -= n
+        served += n
+    return max(sum(z.evacuees for z in state.zones) - served, 0)
+
+
 def unmet_demand(state: DisasterState, plan: Plan) -> int:
     """Evacuees with no shelter place in the plan (a research metric)."""
     placed = sum(a.evacuees for a in plan.allocations)

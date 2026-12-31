@@ -22,6 +22,7 @@ from typing import Literal
 
 from crisismesh.optimisation.allocation import make_plan
 from crisismesh.simulation.network import _every_zone_reaches_a_shelter
+from crisismesh.optimisation.routing import route_matrix
 from crisismesh.state import DisasterState, Report, RoadStatus
 
 # Typical reliability of each source (a small random jitter is added per report).
@@ -151,6 +152,27 @@ def _blocked_roads(state: DisasterState):
     return sorted((r for r in state.roads if r.status == RoadStatus.BLOCKED), key=lambda r: (r.u, r.v))
 
 
+def _total_best_time(state: DisasterState) -> float:
+    """Sum over zones of the fastest route time to any shelter (large penalty if none)."""
+    best: dict[str, float] = {}
+    for route in route_matrix(state).values():
+        best[route.zone_id] = min(best.get(route.zone_id, float("inf")), route.travel_time)
+    return sum(best.get(z.id, 1e6) for z in state.zones)
+
+
+def _most_useful_reopening(base: DisasterState, blocked) -> object:
+    """The blocked road whose reopening saves the most travel time (ties: first by id)."""
+    scores = []
+    for road in blocked:
+        trial = base.model_copy(deep=True)
+        for r in trial.roads:
+            if r.key == road.key:
+                r.status = RoadStatus.OPEN
+        scores.append((_total_best_time(trial), road.u, road.v, road))
+    scores.sort(key=lambda t: t[:3])
+    return scores[0][3]
+
+
 def make_noisy_scenario(
     kind: str,
     base: DisasterState,
@@ -221,14 +243,17 @@ def make_noisy_scenario(
         add(f"Shelter {target}: capacity now {new_cap}.", "official", rng.randint(25, 40))
 
     elif kind == "F":
-        description = "A blocked road really reopens; a later, less reliable report is right and the official one is stale."
-        reopened = blocked[rng.randrange(len(blocked))]
+        description = (
+            "A blocked road really reopens; only a later, weak source (social media) says so, "
+            "while the official report is stale."
+        )
+        reopened = _most_useful_reopening(base, blocked)
         for road in truth.roads:
             if road.key == reopened.key:
                 road.status = RoadStatus.OPEN
         for road in blocked:
             road_report(road, True, "official", rng.randint(5, 15))
-        road_report(reopened, False, "field_team", rng.randint(30, 50))
+        road_report(reopened, False, "social_media", rng.randint(30, 50))
 
     else:  # E
         description = "A road used by the first plan becomes impassable afterwards."

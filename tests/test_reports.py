@@ -114,4 +114,4 @@ def test_scenario_f_road_really_reopens():
     blocked_truth = {r.key for r in s.truth.roads if r.status.value == "blocked"}
     blocked_base = {r.key for r in make_scenario_a().roads if r.status.value == "blocked"}
     assert len(blocked_truth) == len(blocked_base) - 1
-    assert any(r.source == "field_team" and parse_report(r).value is False for r in s.reports)
+    assert any(r.source == "social_media" and parse_report(r).value is False for r in s.reports)
